@@ -1,41 +1,36 @@
-# Archival completeness
+# Archive status — November 5, 2026
 
-**Source snapshot captured:** 2026-11-05. **Original Reactor v1.3 and Hyprlock scramble v0.3 source packages recovered and archived.** **State:** Reviewed code snapshot, not yet a full disaster-recovery image.
+**State:** Comprehensive, reviewed **user configuration snapshot**, including restored visual files and the complete locally recovered KeyFX receiver/sender source. **Not a full, independently verified clean-install or disaster-recovery image.**
 
-## Captured as actual files
+## Source and visuals now in Git
 
-- Hyprland Lua work-session config, Hypridle, Hyprlock theme config, Reactor window rule.
-- Quickshell main top-bar/dashboard QML, status helper, CAVA config.
-- Quickshell dock QML, splash QML, screenshot choice menu.
-- Standalone Reactor v1.3 QML, CAVA and on-demand toggle script.
-- Wayle config, runtime, crimson color palette and SCSS override.
-- Kitty main and themed include files; 700 ms scramble-greeting Python script.
-- Awake-mode and keyboard-FX systemd service descriptions, awake helpers, keyfx toggler, lock wrapper, screenshot helper.
-- Spicetify StarryNight-Arasaka `color.ini`, `user.css`, `theme.js`; upstream MIT license and attribution.
+- Arch Linux/Hyprland Lua configuration, idle/lock settings, user-level helpers and systemd units.
+- Main Quickshell top bar and dashboard, dock, splash and screenshot QML.
+- Reactor Core **v1.3** accepted QML/CAVA plus archived original installer and rollback scripts.
+- Hyprlock Scramble **v0.3** original patch and pinned-build script targeting upstream Hyprlock **v0.9.7** (prebuilt system/auth executable excluded).
+- Kitty theme/layout and welcome animation code; Wayle configuration/SCSS/theme and StarryNight-Arasaka Spicetify source (with upstream attribution).
+- Keyboard FX **v0.3** actual `receiver.py` and `sender.c`, corresponding toggle wrapper, **historical** install/migration scripts, syntax/category tests, and current Hyprland/QML integration. Original ELF is not needed for rebuilding the optional sender.
+- User-provided visual assets: **3 identical-position Arasaka-style logo images**, **12 custom glitch animation frames**, **5 custom dock icons** in both PNG and SVG formats. These are preserved in the **private** fan-work archive at their original config-relative paths. They have third-party intellectual-property caveats and must be reviewed again before public sharing.
 
-**Total: 33 text-based config/script files** copied from the uploaded November 5 archive. Each file is preserved without changing its executable behavior or content.
+## Remaining limitations and missing local inputs
 
-## Components that still need verification or have deliberate omissions
+| Item | Reason and effect |
+| --- | --- |
+| Original 22 game/Opera GX keyboard recordings | Intentionally omitted: third-party copyrighted audio; use 22 **licensed WAV samples** with the expected names, 48 kHz mono 16-bit PCM |
+| Dashboard `glitch.wav` sound | Not in source/visual captures; transition displays but sound will not play without a lawfully supplied clip |
+| Wayle wallpaper images from the owner's Downloads | Not yet captured; exact wallpapers are not reproducible until rights-reviewed local images are supplied |
+| User-built Hyprlock executable | Excluded intentionally; patch and build script are included, must be compiled against matching upstream source and tested locally |
+| Kitty interactive shell startup hook | Greeting source is archived, but dotfile hook not yet inspected/exported; manual shell config needed |
+| SDDM/system-level login and boot theme | Not in work user's capture; needs separate, carefully authorized read-only inspection |
+| Zen Browser theme and Vesktop/Vencord QuickCSS | Not in finalized workstation snapshot; an older QuickCSS file exists separately and must not be published as final without comparison |
+| Exact package dependency versions and clean reinstall | Host manifest is present; complete cross-version verification and a fresh test machine are not available |
 
-| Requirement | Why missing | Restore impact |
-| --- | --- | --- |
-| Original 22 Cyberpunk 2077 typing audio recordings | Protected third-party audio; redistribution rights not verified | Keyboard audio receiver needs separately licensed/local files |
-| `~/.local/share/arasaka-keyfx/receiver.py` | Outside original capture allowlist | Keyboard FX service cannot start on a fresh install |
-| `~/.local/bin/arasaka-keyfx-send` **source** | Captured file is a compiled ELF; no C/C++ source in upload | Event sender not rebuildable from repository; compiled binary deliberately excluded |
-| Custom Hyprlock v0.9.7 C++ patch | **Recovered from original accepted final package and now in `components/hyprlock-scramble-v0.3/`** | Build against matching upstream v0.9.7; never install over system `/usr/bin/hyprlock` |
-| Custom Hyprlock user-built binary | Not redistributed; system package still present on the owner machine | Build via pinned source package on the target Arch version |
-| `arasaka-logo.png`, dock icon images/SVG, 12 glitch-frame PNGs | Reviewed separately for third-party/brand rights | Visual elements missing or blank in a clean checkout |
-| Dashboard `glitch.wav` | Referenced from Quickshell; not in capture | Animation plays silently or fallback fails |
-| Wayle wallpaper images | Runtime TOML points to user-local Downloads files | Wallpaper paths need user-supplied assets |
-| Kitty shell initialization hook | `arasaka-welcome` script captured, login-shell configuration not | Welcome animation does not auto-run until shell hook configured |
-| SDDM/system-wide login theme | Not located in user-owned snapshot | Work-account display manager appearance not restored |
-| Zen Browser theme | No final CSS present in submitted source | Browser styling not yet reproducible |
-| Vesktop/Vencord QuickCSS | No final CSS present in submitted source | Discord styling not yet reproducible |
+## Security and intellectual-property cautions
 
-## Revision policy
+The KeyFX compositor callback continues emitting **keypress categories and timings** even when the bar toggle is OFF. The recovered receiver and sender do not intentionally expose typed text or access outbound networks, based on source inspection. This is **not** a comprehensive security audit; do not enable the feature while handling sensitive input unless the event-hook implications are understood.
 
-Keep only accepted final code. Do not add the previous v1.2 laggy reactor, earlier Hyprlock dot-fade prototype, or timestamped backups. A repository issue or corrective commit may be made when a working component breaks or when missing final sources are later recovered; there is no routine update schedule.
+This is a **private, noncommercial fan-inspired documentation archive**. Some visual files show Arasaka-inspired marks and application identifiers. The developer claims neither CD PROJEKT RED endorsement nor unrestricted public redistribution rights. The original game sound files are **not** present.
 
-## Focused next-phase capture
+## Release and maintenance
 
-Run `bash scripts/collect-missing-components.sh` on the original work account. It stages the keyboard-FX `receiver.py`, any known sender source if present, and the original UI images in two separate **local-only** review archives. It deliberately excludes game audio, the sender ELF, and shell credential-bearing profile files. Do not commit the visual bundle without a redistribution review.
+No release cadence or guarantee of external compatibility. Only record necessary repairs and updates to the archival accuracy. Known superseded prototypes are excluded.

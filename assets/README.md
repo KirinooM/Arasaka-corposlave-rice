@@ -1,9 +1,9 @@
-# Assets and redistribution policy
+# Visual assets, source, and rights
 
-**No protected Cyberpunk 2077 audio files or game asset bundles are stored here.** The original 22 locally used keyboard effects require rights-holder permission to redistribute and are intentionally omitted. Users may supply their own properly licensed audio and match/adapt the missing receiver's expected sound map.
+This private repository now preserves the **user-submitted visual files** of the current Corposlave setup, placed in `workstation/config/` alongside their consuming QML configurations. See [ASSET_MANIFEST.md](ASSET_MANIFEST.md) for the exact list and original paths.
 
-The working Quickshell and Hyprlock files reference certain images, SVG icons, 12 dashboard glitch frames and a glitch audio file. These were not part of the source-text upload and are excluded until ownership and redistribution rights are reviewed.
+The 12 dashboard glitch frames and custom dock icon PNG/SVG files were inspected for ordinary image metadata and obvious unexpected content; no embedded personal metadata was found. The three Arasaka-style logos are byte-for-byte identical but stored at three paths required by the live desktop.
 
-Wallpaper paths in `workstation/config/wayle/runtime.toml` are host-specific. Original or appropriately licensed replacement wallpaper should be sourced locally.
+**These assets are not automatically licensed for redistribution.** The Arasaka-style emblem and game-related branding are fan-inspired references to third-party intellectual property. The private repository exists for personal documentation; changing the repository to public or reusing the artwork commercially requires a separate rights review. The project is unofficial and not endorsed by CD PROJEKT RED or any app vendor.
 
-See [`docs/IP_AND_ASSETS.md`](../docs/IP_AND_ASSETS.md).
+**Not included:** All 22 original Cyberpunk 2077/Opera GX keyboard recordings, `glitch.wav`, and wallpaper files sourced from other folders. Keyboard sound effects are deliberately code/documentation-only. To replace missing sounds, create or obtain legitimately licensed recordings and follow [the Keyboard FX component README](../components/keyboard-fx-v0.3/README.md).

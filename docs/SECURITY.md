@@ -25,3 +25,9 @@ GitHub private visibility limits who can see the repository, but its contents ar
 No submitted script is automatically executed during source review. `scripts/restore-snapshot.sh` defaults to a dry run and requires explicit `--apply` for modification of user-owned target files; it does not start services or modify another Linux user profile. Anyone applying it should verify the relevant code, package versions and backups.
 
 **No security certification or compatibility warranty is offered.**
+
+## 2026-11-05 follow-up code inspection
+
+The actual KeyFX receiver and sender source have now been recovered under `components/keyboard-fx-v0.3/`. They accept only four category strings over local Unix sockets; the Python receiver filters Hyprland compositor event messages. A focused static review found no outbound internet network client, typed-text log file, or deliberate password extraction in these source files. Their parser passes seven accepted/rejected event tests, and Python/C syntax checks pass.
+
+This **does not** mean the compositor's `input.keyboard.key` callback is inert while the sound service is OFF; its category events remain visible on the local compositor socket. A malicious local process could potentially infer patterns from those events. The safe statement is **"no character logging found in the recovered receiver/sender source"**, not "keyboard input cannot be observed".

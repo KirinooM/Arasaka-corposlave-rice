@@ -1,3 +1,11 @@
+## 2026-11-05 — Keyboard FX source and visual restoration
+
+- Recovered and syntax-checked the actual `receiver.py` and `sender.c` from the owner’s machine, plus the historical installation/migration scripts and the final toggle wrapper.
+- Added a manual keyboard-FX rebuild guide and category-filter tests; corrected `.m4a` *source* notes to actual 48 kHz mono 16-bit `.wav` *runtime* filenames.
+- Restored the custom 12-frame glitch sequence, five dock icons as PNG/SVG, and three original paths referencing the same Arasaka-inspired logo; documented third-party rights and private fan-work limitations.
+- Kept extracted game/Opera GX audio out of the repository. Preserved warnings about compositor category timing even when the sound receiver is OFF.
+- Recorded remaining cold-restore gaps: `glitch.wav`, wallpapers, shell startup hook, SDDM, and final Zen/Vesktop assets.
+
 # Change log
 
 ## 2026-11-05 — Recovered accepted component packages and missing-file collector

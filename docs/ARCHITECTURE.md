@@ -69,8 +69,8 @@ Additional default and user bindings are preserved in the original `hyprland.lua
 
 Hyprland's Lua hook `hl.on("input.keyboard.key", ...)` categorizes key-down events as `letter`, `space`, `enter`, or `backspace`. It emits a custom `arasaka-keyfx` event through the compositor event interface. The bar's button starts/stops a `systemd --user` Python receiver service via `~/.local/bin/arasaka-keyfx`.
 
-**Important:** stopping the *receiver service* does not remove the Lua keyboard callback; category events can still be emitted when the sounds are off. This is not a secure keystroke privacy guarantee. The receiver source and the binary sender's source were not captured; see [keyboard audio](KEYBOARD_AUDIO.md).
+**Important:** stopping the *receiver service* does not remove the Lua keyboard callback; category events can still be emitted when the sounds are off. This is not a secure keystroke privacy guarantee. The original receiver and optional sender C source are now captured; see [keyboard audio](KEYBOARD_AUDIO.md).
 
 ## Missing media
 
-Several QML modules reference local logos/icons, 12 glitch frames, and a `glitch.wav` file. They were not included in this code-only archive. The screenshot menu and animations may look different or show empty images in a clean reconstruction until suitable assets are supplied. Do not confuse missing media with a broken QML configuration.
+The QML modules now have their original **custom logos/icons and twelve glitch-frame images** preserved at the expected paths in `workstation/config/`. Their inclusion is subject to the fan-work trademark/copyright notices in [asset manifest](../assets/ASSET_MANIFEST.md). The local `glitch.wav` and external wallpapers remain absent, so related audio/background effects may still be missing in a clean reconstruction.

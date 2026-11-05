@@ -1,8 +1,13 @@
-# Recovered, accepted component source packages
+# User-accepted component source
 
-This directory holds original **human-accepted final** source packages from the workstation's November 2026 development sessions. It is separate from the live file snapshot under `workstation/`.
+This directory preserves reproducible or partially reproducible **accepted components**, separate from live file-path snapshots under `workstation/`.
 
-- [`reactor-v1.3/`](reactor-v1.3/) — original v1.3 upgrade installer/rollback, `shell.qml` and `cava.conf`, verified to match the captured live files exactly. The original README was written before owner testing; see `ARCHIVE_NOTE.md` for the accepted-test provenance.
-- [`hyprlock-scramble-v0.3/`](hyprlock-scramble-v0.3/) — original version-pinned Hyprlock source patch, user-local build script and historical testing guide. The owner subsequently confirmed this worked; no binary is redistributed.
+| Component | Source available | Status |
+| --- | --- | --- |
+| [`reactor-v1.3/`](reactor-v1.3/) | Original accepted Quickshell/CAVA source and installation/rollback scripts | Owner-tested v1.3 |
+| [`hyprlock-scramble-v0.3/`](hyprlock-scramble-v0.3/) | Original Python patch, build instructions and testing guide against upstream Hyprlock v0.9.7 | Owner-tested rendering; build on target required |
+| [`keyboard-fx-v0.3/`](keyboard-fx-v0.3/) | **Recovered `receiver.py`, `sender.c`, toggle, original migration scripts**, tests, manual rebuild guide | Source recovered, service audio not independently played in this archive; proprietary recordings intentionally absent |
 
-Both packages are **host-specific** and should be examined before any build or install. Do not run them merely to view or archive the source. Other components are preserved as deployed in `../workstation/` while missing-file recovery continues. Discarded prototypes are not stored here.
+All scripts are host-specific: **Arch Linux**, Lua-configured Hyprland, user `corposlave`. Historical installers under `keyboard-fx-v0.3/historical/` are preserved as historical source, not as a complete turnkey bundle.
+
+The `workstation/` snapshot takes precedence over older migration patches when paths or startup behavior differ. No superseded prototypes, game sounds or unreviewed credentials are included.

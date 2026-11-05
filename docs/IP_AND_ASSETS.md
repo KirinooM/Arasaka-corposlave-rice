@@ -14,11 +14,11 @@ CD PROJEKT RED publishes [Fan Content Guidelines](https://www.cdprojektred.com/e
 
 Otherwise, users should supply sound clips they are licensed to use, adapt the receiver's mapping, or record their own effects.
 
-## Visual assets not included in this snapshot
+## Visual asset status
 
-The captured Quickshell modules refer to logos, dock icons, glitch animation frames, and a `glitch.wav` file. The Wayle runtime references user-generated or private wallpaper files. These media files are deliberately left out until the rights and any sensitive content have been reviewed.
+The captured Quickshell modules refer to logos, dock icons, glitch animation frames, and a `glitch.wav` file. The Wayle runtime references user-generated or private wallpaper files. The logo, dock icons and twelve custom glitch frames were subsequently reviewed for embedded personal metadata and preserved in the private fan archive with explicit branding restrictions. The `glitch.wav` audio and external wallpapers remain omitted; third-party rights for the included visual branding must still be reviewed before public redistribution.
 
-If approved later, publish an `assets/ATTRIBUTION.md` table documenting filename, source, license, modification and rights holder for each file.
+See the included `assets/ASSET_MANIFEST.md` for the file inventory and known provenance. Licensing of branded fan assets remains qualified and does not authorize unrestricted public reuse.
 
 ## Spicetify StarryNight adaptation
 
@@ -28,4 +28,9 @@ MIT permission does not replace source attribution or grant rights to Spotify's 
 
 ## Material policy
 
-Include source code and styles that we own or are permitted to redistribute. For external audio/visual media, require an explicit license, attribution and review. If the license is uncertain, preserve the **file reference and instructions**, not the file itself.
+Include source code and styles we own or are permitted to redistribute. For **public** releases, confirm external audio/visual licensing, attribution, and rights. The branded user-generated fan artwork retained here is only for the private personal archive with explicit caveats. If suitable public rights cannot be established, substitute generic original artwork or preserve file references rather than publishing the media.
+
+
+## November 5 visual archiving decision
+
+The owner supplied custom PNG/SVG desktop visuals (12 glitch frames, original dock icons, and a neon Arasaka-style logo). These were retained **only in the private, noncommercial fan documentation repository**, at their original QML paths, with an asset manifest and clear unofficial disclosure. Some depict recognizable third-party brands and cannot be assumed freely licensed for public redistribution. The original game/Opera GX keyboard audio was **not included**. Review the media and relevant rights again before inviting collaborators or changing repository visibility.

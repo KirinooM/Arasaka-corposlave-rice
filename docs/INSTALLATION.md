@@ -186,3 +186,15 @@ The original theme uses a `theme.js` and may require enabling JS injection in lo
 ## 13. Recovered original component installers
 
 The archived final packages live in `components/reactor-v1.3/` (includes upgrade installer, rollback, matched QML/CAVA) and `components/hyprlock-scramble-v0.3/` (pinned source patch and user-local build script). Both packages have historical pre-test documentation; their new archive notes clarify subsequent owner acceptance and provenance. Running their scripts is **not required** merely to back up the repository.
+
+## 13. Keyboard FX v0.3 source recovered — rebuild notes
+
+The full, actually deployed `receiver.py` and original `sender.c` source are now archived under [`components/keyboard-fx-v0.3/`](../components/keyboard-fx-v0.3/). The event hook and bar toggle already exist in the accepted `workstation/` snapshot. Refer to that component's README for the exact compile/copy commands, safety checks, and **48 kHz mono 16-bit WAV** requirements; older `.m4a` names were conversion **inputs**, not the actual runtime file names.
+
+Do **not** execute the preserved historical v0.3 installer without reviewing it: its original `keyfx/` staging directory was not part of the recovery archive. The new manual restore steps are documented and do not auto-enable playback. No copyrighted Cyberpunk sounds are included.
+
+## 14. Visual assets and licensing
+
+The source tree now includes the actual 12 dashboard glitch frames, five custom dock icons (PNG and SVG), and the fan-rendered logo at its three expected paths under `workstation/config/`. The original filenames and paths are preserved for compatibility. See [asset manifest](../assets/ASSET_MANIFEST.md).
+
+These are **personal, unofficial fan-work visuals** in a private repository. Their presence does **not** grant permission for public or commercial redistribution of third-party brands or game imagery. Original game audio remains excluded, and the dashboard `glitch.wav` plus wallpaper media are still absent.
