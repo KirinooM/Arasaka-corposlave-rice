@@ -1,7 +1,8 @@
-# Build-source packages and retained patches
+# Recovered, accepted component source packages
 
-The deployed **Reactor v1.3** source is already archived at `workstation/config/quickshell/corposlave-reactor`, with its toggle and window rule at `workstation/bin` and `workstation/config/hypr/reactor.lua`.
+This directory holds original **human-accepted final** source packages from the workstation's November 2026 development sessions. It is separate from the live file snapshot under `workstation/`.
 
-The custom **Hyprlock Scramble v0.3** worked for the owner but its source patch/build package was *not contained in the 2026-11-05 machine capture*. The patched binary must not be replaced by a guessed implementation. A checked and verified `build.sh`/source patch may be added here once recovered, retaining upstream licensing and pinned Hyprlock version notes.
+- [`reactor-v1.3/`](reactor-v1.3/) — original v1.3 upgrade installer/rollback, `shell.qml` and `cava.conf`, verified to match the captured live files exactly. The original README was written before owner testing; see `ARCHIVE_NOTE.md` for the accepted-test provenance.
+- [`hyprlock-scramble-v0.3/`](hyprlock-scramble-v0.3/) — original version-pinned Hyprlock source patch, user-local build script and historical testing guide. The owner subsequently confirmed this worked; no binary is redistributed.
 
-Keyboard FX receiver and event sender source likewise remain missing. See [`docs/STATUS.md`](../docs/STATUS.md).
+Both packages are **host-specific** and should be examined before any build or install. Do not run them merely to view or archive the source. Other components are preserved as deployed in `../workstation/` while missing-file recovery continues. Discarded prototypes are not stored here.

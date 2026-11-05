@@ -1,5 +1,13 @@
 # Change log
 
+## 2026-11-05 — Recovered accepted component packages and missing-file collector
+
+- Imported the original v1.3 Reactor upgrade/rollback package; verified its shipped QML and CAVA match the captured final workstation files.
+- Imported the original v0.3 Hyprlock patch/build/test scripts pinned to upstream v0.9.7. The user-built binary remains excluded.
+- Added a local-only two-stage collector for the missing keyboard FX receiver and visual assets, with no compiled sender or original game audio.
+- Corrected archive status and installation docs while preserving the prior source snapshot unmodified.
+
+
 ## 2026-11-05 — Final on-device text configuration snapshot
 
 - Reviewed and preserved **33 original text-based files** from the owner's uploaded `corposlave` home configuration.

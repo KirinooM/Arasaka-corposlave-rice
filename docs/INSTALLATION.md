@@ -130,7 +130,7 @@ The original work-user lock command is:
 ~/.local/bin/arasaka-lock
 ```
 
-This wrapper invokes **a user-built Hyprlock v0.9.7 binary** at `~/.local/opt/corposlave-hyprlock/hyprlock`; that binary and build patch are not present in this upload. Its source needs to be added before the custom **700 ms fake-character scramble** is reproducible. The system executable `/usr/bin/hyprlock` was preserved as fallback. **Do not ship an unaudited replacement lock application.**
+This wrapper invokes **a user-built Hyprlock v0.9.7 binary** at `~/.local/opt/corposlave-hyprlock/hyprlock`. The original source patch and version-pinned build script are now archived under [`components/hyprlock-scramble-v0.3/`](../components/hyprlock-scramble-v0.3/), while the binary is deliberately not distributed. Build only against matching Hyprlock **v0.9.7**, with the recovery checks described there. The system executable `/usr/bin/hyprlock` was preserved as fallback. **Do not ship an unaudited replacement lock application.**
 
 `hypridle` is configured for a 300-second lock delay and calls the same launcher. The Awake service uses `systemd-inhibit` so automatic idle can be deferred, without affecting manual lock commands.
 
@@ -182,3 +182,7 @@ The original theme uses a `theme.js` and may require enabling JS injection in lo
 - No script in this repository modifies boot order, partition tables, or other users' home directories.
 
 **Maintenance:** documentation only, updates when necessary; no implied support or clean-install certification.
+
+## 13. Recovered original component installers
+
+The archived final packages live in `components/reactor-v1.3/` (includes upgrade installer, rollback, matched QML/CAVA) and `components/hyprlock-scramble-v0.3/` (pinned source patch and user-local build script). Both packages have historical pre-test documentation; their new archive notes clarify subsequent owner acceptance and provenance. Running their scripts is **not required** merely to back up the repository.
