@@ -1,0 +1,25 @@
+[styling.palette]
+bg = "#0b090c"
+surface = "#191015"
+elevated = "#2b1821"
+fg = "#f1dce2"
+fg-muted = "#ae929b"
+primary = "#d82a49"
+red = "#ee405c"
+yellow = "#c89b70"
+green = "#a07c86"
+blue = "#a46276"
+
+[osd]
+enabled = true
+position = "right"
+duration = 1200
+margin = 36.0
+
+[wallpaper]
+cycling-directory = "/home/corposlave/Downloads/ChatGPT Image Nov 3, 2026, 10_40_47 PM.png"
+
+[[wallpaper.monitors]]
+name = "eDP-1"
+fit-mode = "fill"
+wallpaper = "/home/corposlave/Downloads/corposlave_arasaka_original_4K.png"

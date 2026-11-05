@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Exit 0 permits 5-min lock. Exit 1 defers lock while Awake is enabled.
+if systemctl --user is-active --quiet arasaka-awake.service; then exit 1; fi
+exit 0

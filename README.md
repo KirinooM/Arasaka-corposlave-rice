@@ -1,72 +1,92 @@
 # CORPOSLAVE // ARASAKA WORKSTATION
 
-**Private, personal Arch Linux / Hyprland workstation configuration archive.**
+**A human-directed, AI-assisted Arch Linux / Hyprland workstation configuration archive.**
 
-> **PROJECT STATUS — DOCUMENTATION ARCHIVE / MAINTENANCE AS NEEDED**  
-> This repository documents one specific Arch Linux installation and its `corposlave` work profile. It is not an officially supported theme, a general-purpose installer, or a compatibility guarantee. There is **no planned release cadence**; updates are expected only when a component breaks or a necessary change is made.
+> **PERSONAL DOCUMENTATION • AS-IS • MAINTENANCE ONLY WHEN NECESSARY**  
+> This repository records one specific Arch Linux work-user environment. It is **not** a distribution, supported dotfiles framework, universal installer, or promise of compatibility with future Arch updates. Changes are made only when necessary to repair or preserve the installation.
 
-**Authorship:** AI-assisted implementation, human-directed design and validation. The human owner led the requirements, visual design, testing and acceptance decisions; OpenAI ChatGPT (GPT-6) assisted with scripting, implementation, troubleshooting and documentation. See [authorship and methodology](docs/PROVENANCE.md).
+**Status:** Source snapshot imported from the owner's working `corposlave` user profile on **2026-11-05**. Several original visual/audio assets and the custom Hyprlock and keyboard-FX source dependencies are **not yet included**, so this is not a complete cold restore. [Read the exact status](docs/STATUS.md).
 
-**Affiliation:** This is an independent, unofficial fan-inspired workstation. **This is an unofficial fan work and is not approved or endorsed by CD PROJEKT RED.** Cyberpunk 2077 and related names, artwork and sounds belong to their respective rights holders.
+**Disclosure:** **AI-assisted implementation, human-directed design and validation.** The project owner defined the functional requirements, Arasaka-inspired aesthetics, constraints, and acceptance tests. OpenAI ChatGPT (GPT-6) assisted with code, scripting, troubleshooting, documentation, and iteration. The owner tested and approved working versions on the target machine. [Detailed provenance](docs/PROVENANCE.md).
 
-## Overview
+**Unofficial fan work:** This is an unofficial fan work and is not approved or endorsed by **CD PROJEKT RED**. *Cyberpunk 2077*, Arasaka, their trademarks, designs, sounds, and other assets remain with their respective owners. No extracted game audio or unlicensed artwork is distributed in this repository.
 
-A black-and-crimson, Arasaka-inspired working environment using Arch Linux, Hyprland, Wayle/Quickshell and separately maintained user-local tools. White is used sparingly for readability. Corposlave is an independent work account, distinct from the personal desktop.
+## The workstation
 
-### Component inventory
-
-| Area | Final accepted design | Repository status |
+| Area | Working configuration | Source in this repository |
 | --- | --- | --- |
-| Wayle / Quickshell bar | v0.5 — top islands, interactive controls | **Live configuration export pending** |
-| Wayle dashboard | v0.6 — customized dashboard with audio visualizer | **Live configuration export pending** |
-| Hover dock / application launcher | v0.2 — bottom-center dock and app grid | **Live configuration export pending** |
-| Keyboard sound FX | v0.3 — right-island toggle, normally off, Cyberpunk-inspired sounds, OSD | **Source export pending; game audio intentionally excluded** |
-| Kitty terminal | Theme, startup greeting / scrambling animation | **Final scripts and CSS/config export pending** |
-| Splash / login presentation | Work-account Arasaka splash/appearance | **Final settings and assets export pending** |
-| Reactor Core | **v1.3 — owner-tested** | Source package available from project session; **not yet imported to repo** |
-| Hyprlock Scramble | **v0.3 — owner-tested** | Source package available from project session; **not yet imported to repo** |
-| Hyprland shortcuts, hypridle and lock wrapper | Core behavior identified from machine output | **Full final config export pending** |
-| Zen Browser, Vesktop and Spicetify styling | Black/crimson visual adaptations | **Final CSS/scripts export and rights review pending** |
-| Wallpaper, OSD, status utilities, session startup | Part of work-profile customization | **Final inventory pending** |
+| **Hyprland** | Lua-configured 0.57.1, work-account startup and bindings | [`workstation/config/hypr`](workstation/config/hypr) |
+| **Top islands + dashboard** | Quickshell dashboard v0.6 with custom top bar, Wi-Fi, Bluetooth, media, volume, power, Awake toggle | [`workstation/config/quickshell/corposlave`](workstation/config/quickshell/corposlave) |
+| **Wayle** | Runtime settings, crimson palette, OSD and wallpaper | [`workstation/config/wayle`](workstation/config/wayle) |
+| **Dock** | Quickshell dock v0.2 | [`workstation/config/quickshell/arasaka-dock`](workstation/config/quickshell/arasaka-dock) |
+| **Startup splash** | Quickshell brand-inspired intro animation | [`workstation/config/quickshell/arasaka-splash`](workstation/config/quickshell/arasaka-splash) |
+| **Terminal** | Kitty theme/layout plus 700 ms greeting scramble | [`workstation/config/kitty`](workstation/config/kitty), [`workstation/bin/arasaka-welcome`](workstation/bin/arasaka-welcome) |
+| **Reactor** | Accepted v1.3 standalone Quickshell/CAVA reactive visualizer | [`workstation/config/quickshell/corposlave-reactor`](workstation/config/quickshell/corposlave-reactor) |
+| **Lockscreen** | Hyprlock styling plus owner-built v0.9.7 fake-character scramble | [`workstation/config/hypr/hyprlock.conf`](workstation/config/hypr/hyprlock.conf); **patched binary/source not included** |
+| **Keyboard FX** | Bar toggle for locally played Cyberpunk 2077 typing sounds | Event hook, service definition and toggle scripts included; **receiver, sender source, recordings absent** |
+| **Screenshots** | Quickshell choice menu + Grim/Slurp clipboard | [`workstation/bin/arasaka-screenshot`](workstation/bin/arasaka-screenshot) |
+| **Spotify** | StarryNight-Arasaka Spicetify adaptation | [`workstation/config/spicetify`](workstation/config/spicetify); MIT upstream attribution |
 
-**A component described here is not necessarily included as source code yet.** See the authoritative [component catalog](docs/COMPONENT_CATALOG.md) and [snapshot status](docs/STATUS.md) before attempting installation.
+**Important implementation detail:** the bar visible on-screen is authored in **Quickshell**. The separate Wayle bar is currently disabled in `wayle/config.toml`; Wayle remains in use for other desktop features. Do not start two competing bars when reconstructing this installation.
 
-## Repository layout
+## Repository organization
 
 ```text
 .
-├── components/          # Accepted component source (added only after review)
-├── themes/              # CSS, QML styling, Kitty/Zen/Vesktop/Spotify notes
-├── assets/              # Asset policy; protected game sounds excluded
+├── README.md
+├── CHANGELOG.md
 ├── docs/
-│   ├── COMPONENT_CATALOG.md
 │   ├── ARCHITECTURE.md
+│   ├── COMPONENT_CATALOG.md
+│   ├── FILE_MAP.md
+│   ├── HOST.md
 │   ├── INSTALLATION.md
 │   ├── KEYBOARD_AUDIO.md
 │   ├── IP_AND_ASSETS.md
+│   ├── PROVENANCE.md
 │   ├── SECURITY.md
-│   ├── CAPTURE.md
-│   ├── STATUS.md
-│   └── PROVENANCE.md
-├── scripts/             # Local-only discovery, snapshot and import helpers
-├── CHANGELOG.md
-└── .gitignore
+│   └── STATUS.md
+├── scripts/               # Safe inventory and capture tools, not automatic deployment
+├── workstation/
+│   ├── bin/               # Executable helper scripts from ~/.local/bin
+│   └── config/
+│       ├── hypr/
+│       ├── kitty/
+│       ├── quickshell/
+│       │   ├── corposlave/               # Main top bar + dashboard
+│       │   ├── arasaka-dock/
+│       │   ├── arasaka-splash/
+│       │   ├── arasaka-screenshot-menu/
+│       │   └── corposlave-reactor/
+│       ├── spicetify/
+│       ├── systemd/user/
+│       └── wayle/
+├── components/            # Build artifacts/patch packages, when reviewed
+├── themes/                # Style-related notes and optional future additions
+└── assets/                # Rights policy only; proprietary media excluded
 ```
 
-## Documentation
+Files under `workstation/config/` map to `~/.config/`. Files under `workstation/bin/` map to `~/.local/bin/`. Thus the repository is browsable by subsystem and is also suitable for a careful file-by-file restore. This archive preserves the **real accepted files**, rather than rewriting or generalizing them during capture.
 
-[Installation and rollback](docs/INSTALLATION.md) · [Component catalog](docs/COMPONENT_CATALOG.md) · [Architecture](docs/ARCHITECTURE.md) · [Keyboard audio and privacy](docs/KEYBOARD_AUDIO.md) · [Rights and assets](docs/IP_AND_ASSETS.md) · [Local capture procedure](docs/CAPTURE.md) · [Security](docs/SECURITY.md) · [Status](docs/STATUS.md) · [Authorship](docs/PROVENANCE.md)
+## Documentation and installation
 
-## Why there are no game sound files here
+Start with the **[Installation and recovery guide](docs/INSTALLATION.md)** and **[file/path map](docs/FILE_MAP.md)**. The restored configuration may not work until local assets, package dependencies, system services and account-specific paths are supplied.
 
-The owner uses **22 Cyberpunk 2077 keyboard audio samples locally**, consisting of 19 randomized letter sounds and separate Enter, Space, and Backspace samples. Because redistribution rights for extracted game audio have not been established, this repository will document the code and file mapping **but not include those sound recordings**. A user must supply **lawfully obtained and appropriately licensed** sounds and either match the expected filenames and directory or edit the local audio mapping. See [Keyboard Audio](docs/KEYBOARD_AUDIO.md) and [IP and assets](docs/IP_AND_ASSETS.md).
+- [System details and tested baseline](docs/HOST.md)
+- [Component inventory and outstanding work](docs/COMPONENT_CATALOG.md)
+- [Architecture, launch flow and keyboard shortcuts](docs/ARCHITECTURE.md)
+- [Keyboard sound system and security considerations](docs/KEYBOARD_AUDIO.md)
+- [Media rights and attribution](docs/IP_AND_ASSETS.md)
+- [Security](docs/SECURITY.md)
+- [Authorship and verification](docs/PROVENANCE.md)
+- [Snapshot completeness](docs/STATUS.md)
 
-The keyboard-audio component observes keyboard input events when enabled. This has **security and privacy implications**, particularly for password entry and work credentials. The current implementation must be reviewed before claiming it collects no sensitive information.
+## Security and third-party assets
 
-## Reproducibility, access and maintenance
+The keyboard sound effect is **not a security feature**: the Hyprland Lua callback inspects keyboard key events and publishes four categories of events. Turning the *sound service* off **does not disable the compositor callback**; it disables sound processing. The callback does not intentionally transmit literal text, but category timing may be sensitive. Read [keyboard security details](docs/KEYBOARD_AUDIO.md) before enabling or adapting it.
 
-The target host is Arch Linux (rolling release) using a **Lua-configured Hyprland setup**. Hardware, display scaling, installed package versions and user-specific paths matter. The custom lock patch was built against **Hyprlock v0.9.7**. This is a record of one machine, not a one-click restore.
+The original locally used **22 Cyberpunk 2077 sound recordings** are intentionally excluded. This repository publishes implementation/configuration only; users need suitably licensed audio and must align their filenames/paths with the eventual completed receiver configuration. Original logos, dock icons, glitch frames, and the dashboard glitch sound were also excluded from this code-only snapshot pending a separate licensing review.
 
-This repository is **private**. Access is provided only through explicit GitHub collaborator invitations. Private visibility is not a license to republish proprietary assets or confidential work information.
+## Maintenance policy
 
-**Maintenance:** as-is, with updates only when needed for repairs or essential changes. No feature roadmap, support obligation or cross-version testing is promised.
+This is a personal, **best-effort historical archive**. No compatibility guarantee, planned releases, issue support, or automatic updates. Changes are made only for necessary repairs or to finish documenting the known-good build.

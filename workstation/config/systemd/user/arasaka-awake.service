@@ -1,0 +1,7 @@
+[Unit]
+Description=Arasaka repair-bench Awake mode (inhibits automatic idle only)
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/systemd-inhibit --what=idle --mode=block --who=Arasaka-Awake --why=Repair-bench-session /usr/bin/sleep infinity
+Restart=no

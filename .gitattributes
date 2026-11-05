@@ -1,0 +1,8 @@
+*.qml linguist-language=QML
+*.lua linguist-language=Lua
+*.scss linguist-language=SCSS
+*.sh text eol=lf
+*.py text eol=lf
+*.conf text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf

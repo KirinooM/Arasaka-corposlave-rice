@@ -1,64 +1,76 @@
-# Architecture and behavior
+# Architecture and launch flow
 
-## Separation of concerns
-
-The `corposlave` account is a separate Arch Linux work profile. The environment is intentionally black/crimson with restrained white, independent of the personal desktop's configuration.
-
-## Session overview
+## Components
 
 ```text
-System display manager → Work account login → Hyprland (Lua config)
-                                                 │
-                          ┌──────────────────────┼───────────────────┐
-                          │                      │                   │
-                   Wayle/Quickshell         Kitty + startup      Wallpaper/OSD
-                   top bar/dashboard        greeting/scramble     + dock
-                          │
-              ┌───────────┼───────────────┐
-              │           │               │
-        Keyboard FX     Power controls  Audio display
-        right toggle    and widgets     in dashboard
+               System display manager (not archived)
+                              |
+                        corposlave login
+                              |
+                     Hyprland 0.57.1
+                 ~/.config/hypr/hyprland.lua
+                              |
+         +--------------------+--------------------+
+         |                    |                    |
+     Quickshell           Wayle panel         Background daemons
+     main profile         (own bar hidden)    hypridle + systemd user
+     qs -c corposlave     OSD/wallpaper       Awake/KeyFX
+         |
+    +----+-----+--------------------+
+    |          |                    |
+  Top bar   Dashboard          Media/status/OSD
+    |          |
+    |       Super+Space
+    |
+    +-- right-island Keyboard FX toggle (sound system service)
 
-On demand: Super+Alt+V → Quickshell Reactor (special workspace)
-Locking:   Super+L / hypridle → arasaka-lock → custom Hyprlock
+On-demand: Super+Alt+V -> ~/.local/bin/corposlave-reactor-toggle
+                         -> qs -p ~/.config/quickshell/corposlave-reactor
+                         -> special workspace reactor
+
+Login: Hyprland -> qs -c arasaka-dock; qs -c arasaka-splash
+Kitty greeting: ~/.local/bin/arasaka-welcome (shell startup hook not captured)
+Lock: Super+L or hypridle -> ~/.local/bin/arasaka-lock
+                          -> custom user-local Hyprlock executable
+Screenshots: Print/F12 -> arasaka-screenshot -> Quickshell choice menu
 ```
 
-The exact startup graph is **provisional** until the live `hyprland.lua`, Wayle/QML modules and launch scripts are exported and reviewed.
+## Confirmed Hyprland startup commands
 
-## Music Reactor v1.3
+The `hyprland.start` callback in the captured Lua file launches:
 
-```text
-PipeWire output → CAVA frequency bins (configured 60 updates/s)
-                                  ↓
-                        Quickshell / Qt Quick
-                         ↙                ↘
-                 Reactive ring        Mirrored wave
-                                  ↓
-                     Named special workspace
+```lua
+hl.exec_cmd("qs -c corposlave")
+hl.exec_cmd("systemctl --user stop arasaka-awake.service")
+hl.exec_cmd("hypridle")
+hl.exec_cmd("wayle panel start")
+hl.exec_cmd("qs -c arasaka-dock")
+hl.exec_cmd("sh -c 'sleep 1; exec qs -c arasaka-splash'")
 ```
 
-The final accepted reactor uses efficient rendering rather than the repeatedly repainted large Canvas used in the discarded v1.2. The smoked-glass background remains translucent; the crimson graphics remain vivid. Audio update rate is not an independently verified display frame rate.
+This explains why the Quickshell bar and dashboard load when the user signs in. The Wayle bar's own configuration has `show = false`, so the visible island bar is **Quickshell**, despite the Wayle process also running for its other desktop integration.
 
-## Keyboard FX v0.3
+## Keyboard and UI shortcuts
 
-A right-island toggle enables/disables local typing sounds (startup OFF). The owner uses 19 alternative letter clips plus dedicated Enter, Space and Backspace audio, with visual OSD feedback.
+| Shortcut | Role |
+| --- | --- |
+| `Super+Space` | Quickshell dashboard IPC toggle (`arasaka toggle`) |
+| `Super+Alt+V` | Open/close the standalone Reactor v1.3 overlay |
+| `Super+L` | User-local Arasaka Hyprlock wrapper |
+| `Print`, `F12` | Screenshot selection and Save/Discard Quickshell menu |
 
-The final event capture and audio playback implementation **has not been independently inspected**. No claims are made about input-device privileges, storage, network behavior or password filtering until its source is included. See [keyboard audio and security](KEYBOARD_AUDIO.md).
+Additional default and user bindings are preserved in the original `hyprland.lua`.
 
-## Authentication and scramble
+## Awake vs automatic locking
 
-```text
-User key input → Hyprlock authentication path (unchanged)
-                     ↓
-             Display password length
-                     ↓
-            700 ms fake-glyph scramble
-                     ↓
-                 Masked dots
-```
+`hypridle.conf` specifies a 300-second timer with `arasaka-can-lock` as a condition. The `arasaka-awake.service` uses `systemd-inhibit` to inhibit automatic idle when the workbench Awake control is turned on. Manual `Super+L` must still lock independently. Systemd and session-lock semantics may change after software updates.
 
-The experimental rendering patch does not intentionally render the real password. This is a cosmetic change, not a third-party security audit. The system `/usr/bin/hyprlock` remains an important fallback.
+## Keyboard audio control and security nuance
 
-## Upstream ownership
+Hyprland's Lua hook `hl.on("input.keyboard.key", ...)` categorizes key-down events as `letter`, `space`, `enter`, or `backspace`. It emits a custom `arasaka-keyfx` event through the compositor event interface. The bar's button starts/stops a `systemd --user` Python receiver service via `~/.local/bin/arasaka-keyfx`.
 
-Arch Linux, Hyprland, Hyprlock, Quickshell, CAVA, Qt, PipeWire, Wayle and third-party themes/assets are external projects. Relevant licenses and redistributable assets must be reviewed before publication.
+**Important:** stopping the *receiver service* does not remove the Lua keyboard callback; category events can still be emitted when the sounds are off. This is not a secure keystroke privacy guarantee. The receiver source and the binary sender's source were not captured; see [keyboard audio](KEYBOARD_AUDIO.md).
+
+## Missing media
+
+Several QML modules reference local logos/icons, 12 glitch frames, and a `glitch.wav` file. They were not included in this code-only archive. The screenshot menu and animations may look different or show empty images in a clean reconstruction until suitable assets are supplied. Do not confuse missing media with a broken QML configuration.

@@ -1,16 +1,12 @@
-# Themes, stylesheets, and UI integration
+# Themes and style files
 
-This is the **future home for reviewed style/source files**, not a dump of application profiles.
+The actual accepted theme/style files are preserved in their **deployment-relative positions** under `workstation/config/`:
 
-| Theme area | Intended contents | Explicit exclusions |
-| --- | --- | --- |
-| Wayle / Quickshell | Bar and dashboard CSS/QML/SCSS overrides and any original reusable assets | Browser accounts, session files |
-| Kitty | Terminal colors, key mapping, fonts-by-name and initialization scripts | Proprietary font binaries without redistribution rights |
-| Zen Browser | Explicit user stylesheet, theme configuration and install documentation | Entire browser profile, cookies, saved passwords, extensions' private data |
-| Vesktop / Vencord | User-approved QuickCSS and upstream attribution | Tokens, login/session storage |
-| Spotify / Spicetify | Reviewed Arasaka color scheme, theme overrides, installer with attribution to original theme | Licensed Spotify content, private credentials |
-| SDDM / Hyprlock | Visual-only CSS/theme configuration and documented references | Secrets or system credentials |
+- `workstation/config/wayle/themes/arasaka-crimson.toml` and `styles/index.scss`
+- `workstation/config/kitty/arasaka-theme.conf`, `arasaka-layout.conf`, `arasaka-finish.conf`
+- `workstation/config/spicetify/Themes/StarryNight-Arasaka/` (MIT upstream-derived)
+- UI colors and layouts embedded in each corresponding Quickshell `shell.qml`
 
-The final working copies are still on the owner's laptop. Where a style was adapted from another theme (e.g. StarryNight), keep source URLs, notices and license conditions in the component README before copying any original upstream material.
+Do not invent separate CSS files when the running interface uses QML styling; the Quickshell bar, dashboard, dock, and splash use colors/layouts directly in QML. The submitted Wayle SCSS is a small upstream customization placeholder, not a full authored stylesheet.
 
-Use black/red with minimal white for readability. **Do not include full personal application data directories.**
+Additional Zen Browser and Vesktop QuickCSS from the user's working machine have not yet been collected.

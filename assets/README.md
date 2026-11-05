@@ -1,9 +1,9 @@
-# Asset handling
+# Assets and redistribution policy
 
-Only **original assets or assets with explicit redistribution permission** belong in this directory. The core project should remain useful as documentation even when local media is absent.
+**No protected Cyberpunk 2077 audio files or game asset bundles are stored here.** The original 22 locally used keyboard effects require rights-holder permission to redistribute and are intentionally omitted. Users may supply their own properly licensed audio and match/adapt the missing receiver's expected sound map.
 
-The original **22 Cyberpunk 2077 keyboard sound files are deliberately NOT included**. The relevant script and filenames may be documented, but users must supply lawful audio locally and either rename/place files in the final configured paths or edit the mapping.
+The working Quickshell and Hyprlock files reference certain images, SVG icons, 12 dashboard glitch frames and a glitch audio file. These were not part of the source-text upload and are excluded until ownership and redistribution rights are reviewed.
 
-The same applies to game videos, splash effects, wallpapers, logos, music, and fonts: do not upload extracted proprietary assets or unlicensed copies. The work-profile splash may be documented with a placeholder/reference if the actual media rights are uncertain.
+Wallpaper paths in `workstation/config/wayle/runtime.toml` are host-specific. Original or appropriately licensed replacement wallpaper should be sourced locally.
 
-See [IP and asset policy](../docs/IP_AND_ASSETS.md).
+See [`docs/IP_AND_ASSETS.md`](../docs/IP_AND_ASSETS.md).

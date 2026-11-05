@@ -1,38 +1,36 @@
-# Project status and completion criteria
+# Archival completeness
 
-_Last documentation update: 2026-11-05_
+**Source snapshot captured:** 2026-11-05. **State:** Reviewed code snapshot, not yet a full disaster-recovery image.
 
-**Repository:** private; maintained only when essential repairs are required.
+## Captured as actual files
 
-## Confirmed accepted behavior
+- Hyprland Lua work-session config, Hypridle, Hyprlock theme config, Reactor window rule.
+- Quickshell main top-bar/dashboard QML, status helper, CAVA config.
+- Quickshell dock QML, splash QML, screenshot choice menu.
+- Standalone Reactor v1.3 QML, CAVA and on-demand toggle script.
+- Wayle config, runtime, crimson color palette and SCSS override.
+- Kitty main and themed include files; 700 ms scramble-greeting Python script.
+- Awake-mode and keyboard-FX systemd service descriptions, awake helpers, keyfx toggler, lock wrapper, screenshot helper.
+- Spicetify StarryNight-Arasaka `color.ini`, `user.css`, `theme.js`; upstream MIT license and attribution.
 
-| Item | Last accepted milestone | User feedback | Source availability |
-| --- | --- | --- | --- |
-| Music Reactor | v1.3 | Smooth, correctly sized; visualizer and mirrored wave accepted | Generated package exists in earlier project conversation; **source not yet committed** |
-| Hyprlock decoy-character scramble | v0.3 | User confirmed real scramble working | Generated patch package exists in earlier project conversation; **source not yet committed** |
-| Top bar | v0.5 | Accepted in earlier project work | Final live files pending |
-| Dashboard | v0.6 | Accepted in earlier project work | Final live files pending |
-| Hover dock | v0.2 | Accepted in earlier project work | Final live files pending |
-| Keyboard FX | v0.3 | 22 Cyberpunk 2077 samples installed locally; right-island button, startup OFF, OSD | Implementation source pending; proprietary sound files excluded |
-| Kitty greeting/scramble, splash and work themes | Working parts described in project | Specific final asset/config snapshot not inspected | Final live files pending |
+**Total: 33 text-based config/script files** copied from the uploaded November 5 archive. Each file is preserved without changing its executable behavior or content.
 
-These milestones describe **human acceptance**, not independent benchmarks or claims of full archival completeness.
+## Intentionally excluded or still missing
 
-## Source capture still needed
+| Requirement | Why missing | Restore impact |
+| --- | --- | --- |
+| Original 22 Cyberpunk 2077 typing audio recordings | Protected third-party audio; redistribution rights not verified | Keyboard audio receiver needs separately licensed/local files |
+| `~/.local/share/arasaka-keyfx/receiver.py` | Outside original capture allowlist | Keyboard FX service cannot start on a fresh install |
+| `~/.local/bin/arasaka-keyfx-send` **source** | Captured file is a compiled ELF; no C/C++ source in upload | Event sender not rebuildable from repository; compiled binary deliberately excluded |
+| Custom Hyprlock v0.9.7 C++ patch and binary | Not present in the uploaded archive | Styled lock needs original system hyprlock or separately rebuilt custom patch |
+| `arasaka-logo.png`, dock icon images/SVG, 12 glitch-frame PNGs | Reviewed separately for third-party/brand rights | Visual elements missing or blank in a clean checkout |
+| Dashboard `glitch.wav` | Referenced from Quickshell; not in capture | Animation plays silently or fallback fails |
+| Wayle wallpaper images | Runtime TOML points to user-local Downloads files | Wallpaper paths need user-supplied assets |
+| Kitty shell initialization hook | `arasaka-welcome` script captured, login-shell configuration not | Welcome animation does not auto-run until shell hook configured |
+| SDDM/system-wide login theme | Not located in user-owned snapshot | Work-account display manager appearance not restored |
+| Zen Browser theme | No final CSS present in submitted source | Browser styling not yet reproducible |
+| Vesktop/Vencord QuickCSS | No final CSS present in submitted source | Discord styling not yet reproducible |
 
-- Final `hyprland.lua`, Wayle/Quickshell bar, dashboard QML, CSS and any helper scripts.
-- Dock v0.2 layout, icons/assets policy and application grid.
-- Keyboard sound listener, selector, right-bar toggle, OSD and install scripts; include **code only**, not game sounds.
-- Kitty configuration, startup script, greeting/scramble and dependency information.
-- Splash/login/boot files, shader and media references with licensing checks.
-- Actual Hyprlock configuration, final wrapper and hypridle settings; verify the code is the custom lock binary.
-- Zen/Vesktop/Spicetify themes, wallpaper manager and startup launchers.
-- A host-specific version manifest and step-by-step install/recovery commands.
+## Revision policy
 
-## Earlier iterations explicitly excluded
-
-Reactor v1/v1.1/v1.2 were superseded; v1.2 suffered clipping and poor performance. The Hyprlock dot-fade v0.2 did not implement the requested fake-character scramble. Historical `*.bak` files, logs and arbitrary `~/Downloads` contents are not considered source of truth.
-
-## Completion condition
-
-Mark the archival snapshot **complete** only when all current user-approved source files have been imported, checked for secrets, checked for third-party licensing, reviewed against the live desktop, and documented with actual installation commands. See [component catalog](COMPONENT_CATALOG.md) and [capture process](CAPTURE.md).
+Keep only accepted final code. Do not add the previous v1.2 laggy reactor, earlier Hyprlock dot-fade prototype, or timestamped backups. A repository issue or corrective commit may be made when a working component breaks or when missing final sources are later recovered; there is no routine update schedule.

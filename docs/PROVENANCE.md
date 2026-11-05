@@ -1,16 +1,23 @@
-# Authorship and AI use
+# Provenance and AI-assisted development
 
-**Development model:** AI-assisted implementation, human-directed design, human-validated operation.
+**Development approach: human-directed design, AI-assisted implementation, human-operated testing.**
 
-The human project owner (GitHub: **KirinooM**) defined the workstation's purpose, Arasaka-inspired aesthetic, UI behavior, keyboard shortcuts, privacy expectations, performance targets and acceptance criteria. The owner installed and tested successive builds on the target Arch Linux machine, supplied logs/screenshots, rejected unsuitable results and approved the working variants.
+The project owner (GitHub: **KirinooM**) established the visual direction, component feature requests, configuration boundaries and acceptance criteria. The owner ran commands, inspected behavior, captured diagnostics, rejected unsuccessful designs and approved working outcomes on the actual Arch Linux `corposlave` workstation.
 
-**OpenAI ChatGPT (GPT-6)** assisted with generating and revising shell scripts, QML, Hyprland integration, Hyprlock source-patch logic, troubleshooting and documentation. The use of AI is disclosed deliberately; it is not presented as autonomous creation, and AI-produced code is not assumed correct without local testing.
+**OpenAI ChatGPT (GPT-6)** assisted with shell/Python/Lua/QML configuration, technical troubleshooting, iteration, documentation and archive organization. Generated code was not assumed correct or secure merely because a language model produced it.
 
-The proven iterations included:
+Key acceptance milestones:
 
-- Reactor Core v1.3: accepted after v1.2 caused substantial lag and display clipping.
-- Hyprlock Scramble v0.3: accepted after native dot animations did not produce the desired text scrambling.
+- **Reactor v1.3:** accepted after v1.2 was too large and laggy; on-demand visualizer achieved acceptable size and smoothness.
+- **Hyprlock Scramble v0.3:** accepted after an earlier native-dot animation failed to create the intended 700 ms fake-character effect.
+- **Wayle/Quickshell bar, dashboard, dock and KeyFX:** integrated into the owner's work profile and captured as installed configuration, with third-party dependencies and excluded media clearly identified.
 
-**Testing disclosure:** Human observation confirms working functionality on the owner's machine. Claims about frame rate, security, cross-platform compatibility or universal reproducibility must not be inferred from code alone.
+## Nature of this snapshot
 
-**Attribution:** The design is fan-inspired by Arasaka branding in *Cyberpunk*. This independent personal archive is not an official product, endorsement or affiliation. Upstream projects and any imported community themes belong to their respective authors.
+The archive is an **as-installed historical source snapshot** of user-owned configuration files exported on 2026-11-05. Some files are upstream examples or adaptations (not solely model-generated), particularly the stock Hyprland Lua skeleton and Spicetify StarryNight theme. Third-party authorship and applicable licenses must be retained; AI assistance does not transfer third-party ownership.
+
+The first source review located no plainly embedded passwords or access tokens in the included text but was not an independent security audit. Current results reflect owner feedback, not benchmark data or a formal clean-install test.
+
+## Update policy
+
+No scheduled feature updates, ongoing maintenance, platform compatibility promise or support commitment. Changes will be made at the owner's discretion when necessary to fix broken functionality or clarify archival documentation.

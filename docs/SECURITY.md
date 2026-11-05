@@ -1,23 +1,27 @@
-# Security, privacy and operational cautions
+# Security and privacy review
 
-## Private GitHub is not a secret vault
+## Archive scope
 
-This repository is private to the owner and invited collaborators. GitHub hosts the contents; collaborators may copy them. Do not commit employer data, customer information, browser profiles, authentication tokens, cookies, system keys, recovery codes or full shell histories. Deleting a later commit does not erase leaked data from Git history.
+The uploaded 2026-11-05 snapshot included 34 files, one of which (`arasaka-keyfx-send`) was an **ELF executable**. The repository preserves **33 text-based configuration/script files** and excludes the compiled binary. The source archive was inspected without executing its programs.
 
-## Keyboard sounds and input monitoring
+A broad text scan did not expose a literal password, personal-access token, bearer header, SSH private key or authentication secret in the included text files. The flags in `hyprlock.conf` and `shell.qml` relate to a password *prompt*, not embedded credentials. **This is a limited source review, not a formal audit or proof of safety.**
 
-The keyboard FX feature listens for input events when enabled. Depending on its eventual audited implementation, such an event listener could observe individual keys, key combinations, typing rhythm, or even passwords. **Do not describe the listener as incapable of keylogging until the actual source is audited.**
+## Main security considerations
 
-Minimum privacy expectations: default OFF; visible top-bar on/off control; no hidden startup input logging; no persistence or transmission of key values; avoid broad device permissions; disable before typing passwords, unlocking, handling work credentials or confidential data. Timing itself may expose patterns. See [Keyboard Audio](KEYBOARD_AUDIO.md).
+1. **KeyFX sees keyboard events.** The compositor callback receives key events and publishes key *categories*. The sound-toggle button controls the receiving service, **not** the existence of the callback. This could reveal keystroke timing and classes of input to processes able to read compositor events. No code should claim this is completely safe for secret entry. See [Keyboard Audio](KEYBOARD_AUDIO.md).
+2. **Missing KeyFX receiver/source.** `~/.local/share/arasaka-keyfx/receiver.py` was absent; event-sender source was absent. Until these are inspected, the complete keyboard-audio pipeline cannot be security-reviewed.
+3. **Custom compiled Hyprlock.** The `arasaka-lock` wrapper invokes a custom user-local Hyprlock binary. Its source patch is absent from this upload. The original system Hyprlock binary is not replaced. Keep a tested recovery path before changing a session locker.
+4. **Wi-Fi password handling.** The dashboard uses `Quickshell.Networking` and passes a user-entered PSK to the native `connectWithPsk(...)` API. The visible code clears its input field afterward and does not pass the PSK through a command-line shell. This does not constitute a complete runtime/security audit.
+5. **Hardcoded paths.** Some scripts and Wayle runtime settings refer to `/home/corposlave` and specific local media. These are portability issues; review before reusing elsewhere.
+6. **Source attribution.** The Spotify theme is adapted from MIT-licensed StarryNight, and the repository includes its license. Proprietary game sound recordings are deliberately excluded.
+7. **Work profile separation.** Don't upload browser profiles, employer data, customer repairs, Wi-Fi credentials, passwords, authorization tokens, private keys, or any shell history dump to the repository.
 
-## Custom lockscreen
+## Private does not mean secret
 
-The custom Hyprlock patch changes rendering while leaving the established authentication mechanism in place. A custom-built locker is **not** inherently security reviewed. Keep the system Hyprlock available and verify a TTY recovery route before experimental changes. Do not forcibly kill a locked session as a shortcut.
+GitHub private visibility limits who can see the repository, but its contents are still hosted by GitHub and available to invited collaborators. Never use it as a secrets vault. Deleting files in a later commit does not automatically remove them from Git history.
 
-## Third-party recordings and content
+## Runtime and installation safety
 
-Original Cyberpunk 2077 sound assets are not uploaded. Private visibility does not imply redistribution permission. See [IP and assets](IP_AND_ASSETS.md).
+No submitted script is automatically executed during source review. `scripts/restore-snapshot.sh` defaults to a dry run and requires explicit `--apply` for modification of user-owned target files; it does not start services or modify another Linux user profile. Anyone applying it should verify the relevant code, package versions and backups.
 
-## Running documentation scripts
-
-Read scripts before execution. Current capture tools are local-only and do not push to GitHub or change the live desktop. Changes to user-owned settings still deserve backups and review. Linux rolling releases may break these configurations; this archive has no ongoing support obligation.
+**No security certification or compatibility warranty is offered.**

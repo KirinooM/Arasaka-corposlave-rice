@@ -1,121 +1,184 @@
-# Installation, operation, and recovery
+# Installation, testing, and recovery
 
-**Scope:** Arch Linux, Hyprland with Lua-based configuration, user account `corposlave`. These commands document **the particular setup used**, not a generic Arch bootstrap. Execute as a normal user unless stated otherwise.
+This documents **how to reconstruct the owner's November 2026 Arch Linux workstation**, not a generally supported installation procedure. A clean rebuild is **not yet complete** because some assets/binaries are missing. Follow the status page before attempting deployment.
 
-## Requirements and version checks
+## 0. Target host and minimum prerequisites
+
+- Arch Linux, session account `corposlave` (local home `/home/corposlave`).
+- Hyprland 0.57.1 **with Lua configuration**; conventional `hyprland.conf` recipes are not substitutes.
+- Quickshell (`qs`), Wayle, Kitty, CAVA and Hypridle.
+- PipeWire/`wpctl`, `playerctl`, `powerprofilesctl`, NetworkManager, Qt/Quickshell Wi-Fi and Bluetooth support where those widgets are used.
+- Screenshot features: `grim`, `slurp`, `wl-clipboard` (`wl-copy`), `fuzzel`, `notify-send`.
+- Python 3 for Kitty greeting and keyboard FX receiver (receiver source is not yet included).
+- `rsync` for the optional, guarded local-copy procedure below. This repository **does not install Arch packages**.
+
+Inspect the actual host versions at [HOST.md](HOST.md) and the file mapping at [FILE_MAP.md](FILE_MAP.md).
 
 ```bash
 cat /etc/os-release
 hyprctl version
 hyprlock --version
-command -v qs
-command -v cava
-command -v jq
-command -v python3
+for tool in qs wayle kitty cava hypridle wpctl grim slurp wl-copy fuzzel playerctl python3 rsync; do
+  command -v "$tool" || echo "MISSING: $tool"
+done
 ```
 
-Quickshell (`qs`), CAVA, Hyprland and Python were already available on the target system. No sudo access was required for user-local reactor customization. Do not assume your system has the same tools or Hyprland dispatcher syntax.
+## 1. Clone and review the snapshot
 
-## Reactor Core v1.3 (final accepted)
-
-The v1.3 package is an **upgrade installer**: it expects the reactor v1 files to already exist at `~/.config/quickshell/corposlave-reactor/` and a reactor window rule at `~/.config/hypr/reactor.lua`. It is **not** a clean-install bootstrap.
-
-From the extracted final source package:
+The repository is private. Authenticate GitHub through your own SSH key or approved credential manager; do not paste account passwords/tokens into a shell history.
 
 ```bash
 cd ~/Downloads
-unzip -o corposlave-reactor-v1.3.zip
-bash ./corposlave-reactor-v1.3/install.sh
+git clone git@github-corposlave:KirinooM/Arasaka-corposlave-rice.git
+cd Arasaka-corposlave-rice
 ```
 
-This backs up the reactor files, replaces `shell.qml` and `cava.conf`, removes the former fixed `1450 x 840` window rule if present, and reloads Hyprland. It is intentionally isolated from the Wayle dashboard.
+The `github-corposlave` SSH host alias is specific to the owner's laptop. Use the ordinary `git@github.com:` URL on machines without that SSH alias.
+
+**Before copying, examine** `workstation/config/hypr/hyprland.lua`, `workstation/config/hypr/hypridle.conf`, systemd user units and the binary paths they reference. In particular, the custom Hyprlock executable and keyFX receiver are not included.
+
+## 2. Dry-run (no changes)
+
+**The recommended first step.** This shows candidate files and potential changes without touching the desktop:
 
 ```bash
-# Toggle the on-demand overlay:
+bash scripts/restore-snapshot.sh
+```
+
+Equivalent direct `rsync` previews:
+
+```bash
+rsync -ani workstation/config/ "$HOME/.config/"
+rsync -ani workstation/bin/ "$HOME/.local/bin/"
+```
+
+`workstation/config/` maps to `~/.config/`, and `workstation/bin/` maps to `~/.local/bin/`. There is intentionally **no `--delete` option**.
+
+## 3. Optional explicit restore on the original user
+
+Do this only after taking a system snapshot and confirming that a TTY login/recovery path works. The project owner should run it only on the intended work account, never their personal account.
+
+```bash
+# Review scripts/restore-snapshot.sh first.
+bash scripts/restore-snapshot.sh --apply
+```
+
+The script creates a new timestamped backup directory for overwritten files under `~/Downloads`, copies only the tracked text configurations/scripts, and does **not** start services, restart Hyprland, alter PAM, or install packages. It rejects root and accounts other than `corposlave`.
+
+**Do not run** this on a new host without adapting absolute `/home/corposlave` paths, existing monitor names and missing asset references.
+
+## 4. Hyprland + bar + dashboard + dock + splash
+
+The confirmed login callback in `hyprland.lua` starts:
+
+```lua
+hl.exec_cmd("qs -c corposlave")
+hl.exec_cmd("systemctl --user stop arasaka-awake.service")
+hl.exec_cmd("hypridle")
+hl.exec_cmd("wayle panel start")
+hl.exec_cmd("qs -c arasaka-dock")
+hl.exec_cmd("sh -c 'sleep 1; exec qs -c arasaka-splash'")
+```
+
+The top bar is **Quickshell**, not Wayle. `wayle/config.toml` intentionally hides Wayle's own bar. The Quickshell QML uses local images/sound not included here, so backgrounds/logos may be absent until the owner provides appropriately licensed media.
+
+To inspect without making startup changes:
+
+```bash
+rg -n 'hl.on\("hyprland.start"|qs -c|wayle panel|hypridle' workstation/config/hypr/hyprland.lua
+```
+
+The dashboard toggle is **Super+Space** and uses Quickshell IPC `arasaka toggle`.
+
+## 5. Reactor Core v1.3
+
+The accepted Reactor is **on demand**, started by **Super+Alt+V**. The toggle script launches the separate Quickshell profile and toggles Hyprland's named special workspace through the Lua dispatcher. It is not meant to run all the time.
+
+```bash
 ~/.local/bin/corposlave-reactor-toggle
-
-# The registered shortcut does the same:
-# Super+Alt+V
-
-# Inspect launch errors:
-tail -50 "${XDG_RUNTIME_DIR}/corposlave-reactor.log"
+# Log from a local test, if needed:
+tail -n 60 "${XDG_RUNTIME_DIR:-/tmp}/corposlave-reactor.log"
 ```
 
-**Important:** this setup uses a **Lua dispatcher** for the named special workspace; legacy `hyprctl dispatch togglespecialworkspace reactor` is not valid on this host. The known working form was:
+The accepted v1.3 QML/CAVA configuration and window rule are in the snapshot; earlier v1.2 implementations had lag/size issues and must not be restored over this one.
+
+## 6. Kitty theme and welcome animation
+
+The root Kitty file includes three local configuration fragments:
+
+```conf
+include arasaka-theme.conf
+include arasaka-layout.conf
+include arasaka-finish.conf
+enable_audio_bell no
+```
+
+The terminal greeting is the Python script `~/.local/bin/arasaka-welcome`. It animates characters for **0.7 seconds** each as they resolve. It does not read typed characters. It is safe to test in a terminal:
 
 ```bash
-hyprctl dispatch 'hl.dsp.workspace.toggle_special("reactor")'
+~/.local/bin/arasaka-welcome
+ARASAKA_NO_ANIM=1 ~/.local/bin/arasaka-welcome
 ```
 
-The reactor is **launched on demand**, not a permanently running startup service. The shortcut persists after login because its Hyprland configuration loads on session initialization.
+**Automatic Kitty/shell invocation not captured.** Check the running user's interactive shell configuration (`.zshrc`, `.bashrc`, or shell profile) for its startup hook; do not automatically append hooks without inspecting current shell state. For example, *if* using Zsh and intending to show the greeting on interactive sessions only, a deliberate hook can call `~/.local/bin/arasaka-welcome`, but should be tested for duplicate execution in subshells.
 
-CAVA is configured for 60 audio updates per second; that is **not** a measured rendering frame rate.
+## 7. Lockscreen and Awake mode
 
-### Reactor rollback
-
-The v1.3 installer writes a timestamped backup directory and prints an exact rollback command. Use the included `rollback.sh` with that directory; do not restore from an arbitrary previous version.
-
-## Hyprlock Scramble v0.3 (final accepted)
-
-The source package contains `build.sh`, `apply_scramble.py`, and testing instructions. It targets **Hyprlock v0.9.7**; check `hyprlock --version` and build dependencies before proceeding.
+The original work-user lock command is:
 
 ```bash
-cd ~/Downloads
-unzip -o corposlave-lock-scramble-v0.3.zip
-cd corposlave-lock-scramble-v0.3
-bash ./build.sh
+~/.local/bin/arasaka-lock
 ```
 
-The build uses the official upstream source and installs the custom user-local binary at:
+This wrapper invokes **a user-built Hyprlock v0.9.7 binary** at `~/.local/opt/corposlave-hyprlock/hyprlock`; that binary and build patch are not present in this upload. Its source needs to be added before the custom **700 ms fake-character scramble** is reproducible. The system executable `/usr/bin/hyprlock` was preserved as fallback. **Do not ship an unaudited replacement lock application.**
 
-```
-~/.local/opt/corposlave-hyprlock/hyprlock
-```
+`hypridle` is configured for a 300-second lock delay and calls the same launcher. The Awake service uses `systemd-inhibit` so automatic idle can be deferred, without affecting manual lock commands.
 
-**Do not remove `/usr/bin/hyprlock`.** First confirm that a separate TTY login and return to the graphical session are possible. Test the standalone binary from an active local session:
+After restoring user units:
 
 ```bash
-~/.local/opt/corposlave-hyprlock/hyprlock --grace 0
+systemctl --user daemon-reload
+systemctl --user status arasaka-awake.service
 ```
 
-The owner confirmed that the real 700 ms scramble effect worked.
+Do not enable any additional startup unit until its dependencies have been reviewed.
 
-### Make it the usual lockscreen
+## 8. Keyboard sound FX — source incomplete
 
-On the target host, `Super+L` executes `/home/corposlave/.local/bin/arasaka-lock`. The hypridle configuration has:
-
-```ini
-lock_cmd = pidof hyprlock || /home/corposlave/.local/bin/arasaka-lock
-```
-
-The accepted final launcher is:
+The top-bar button calls:
 
 ```bash
-#!/usr/bin/env bash
-# Manual locking must work even in Awake mode.
-if pidof hyprlock >/dev/null; then exit 0; fi
-exec /home/corposlave/.local/opt/corposlave-hyprlock/hyprlock -c /home/corposlave/.config/hypr/hyprlock.conf
+~/.local/bin/arasaka-keyfx toggle
+~/.local/bin/arasaka-keyfx status
+~/.local/bin/arasaka-keyfx off
 ```
 
-To make only that change to an already-working `arasaka-lock` script:
+This starts/stops `arasaka-keyfx.service` which invokes a missing receiver at `~/.local/share/arasaka-keyfx/receiver.py`. The Hyprland event hook is in the Lua config. No original game recordings or compiled event sender are included. **Do not enable** until the receiver has been imported, audited and supplied with licensed sounds. See [KEYBOARD_AUDIO.md](KEYBOARD_AUDIO.md) for privacy implications.
+
+## 9. Screenshot workflow
+
+Press `Print` or `F12` (or call `~/.local/bin/arasaka-screenshot`) to select a region using Slurp/Grim. The script copies the capture to the clipboard and presents a Quickshell Save/Discard menu, with Fuzzel fallback. Saved files go to `~/Pictures/Screenshots/`.
+
+## 10. Wayle palette, wallpaper, and OSD
+
+Wayle's runtime config selects a crimson palette and the OSD position. Its wallpaper paths point to **specific files in the owner's Downloads folder that were not archived**. On another host, change the paths to suitable local media. Avoid copying private or unlicensed artwork into Git.
+
+## 11. Spicetify theme
+
+StarryNight-Arasaka preserves the upstream theme files and Arasaka palette. Its source is MIT licensed with attribution; the upstream authors retain copyright. After inspecting the installed Spicetify version and confirming the target theme folder, the owner's theme can be selected with:
 
 ```bash
-cp -p ~/.local/bin/arasaka-lock ~/.local/bin/arasaka-lock.backup
-sed -i 's#/usr/bin/hyprlock -c#/home/corposlave/.local/opt/corposlave-hyprlock/hyprlock -c#' ~/.local/bin/arasaka-lock
+spicetify config current_theme StarryNight-Arasaka color_scheme Arasaka
+spicetify apply
 ```
 
-Then test `Super+L`. Automatic locking calls the same launcher. **Do not replace lock/PAM infrastructure with a visual-only imitation.**
+The original theme uses a `theme.js` and may require enabling JS injection in local Spicetify settings. Read the current [Spicetify theme documentation](https://spicetify.app/docs/development/themes/) before applying to a different Spotify build.
 
-### Lock rollback
+## 12. Rollback / recovery
 
-Restore the original launcher:
+- The guarded copy command writes timestamped overwritten-file backups to `~/Downloads/corposlave-restore-backup-*`.
+- For on-device changes to the lockscreen, a tested TTY fallback and `/usr/bin/hyprlock` remain essential.
+- Revert a Git change by restoring the backed-up files; do not use `rm -rf ~/.config` or sync with `--delete`.
+- No script in this repository modifies boot order, partition tables, or other users' home directories.
 
-```bash
-cp -p ~/.local/bin/arasaka-lock.backup ~/.local/bin/arasaka-lock
-```
-
-The system binary remains available at `/usr/bin/hyprlock`. A failed Wayland session locker should not be force-killed as an unlock workaround; use a verified recovery path.
-
-## Workstation-wide restore
-
-This repository is **not** yet a complete workstation restore image. Before any full restore, capture and review final Hyprland, Wayle, dock, Kitty, wallpaper and login configuration files. See [capture](CAPTURE.md).
+**Maintenance:** documentation only, updates when necessary; no implied support or clean-install certification.

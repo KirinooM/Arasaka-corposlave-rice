@@ -1,0 +1,5 @@
+# Wayle configuration file
+
+[[bar.layout]]
+monitor = "*"
+show = false

@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+import os
+import random
+import shutil
+import sys
+import time
+
+if not sys.stdout.isatty():
+    sys.exit(0)
+
+RED = "\033[1;38;2;238;62;89m"
+SOFT = "\033[38;2;217;182;191m"
+DIM = "\033[38;2;137;91;103m"
+RESET = "\033[0m"
+
+SYMBOLS = "0123456789@#%&*+<>/"
+
+WPM = 172
+SCRAMBLE_SECONDS = 0.7
+CHAR_INTERVAL = 60.0 / (WPM * 5.0)
+
+WIDTH = max(1, shutil.get_terminal_size((80, 24)).columns - 2)
+
+LINES = [
+    ("ARASAKA CORPORATION", RED),
+    ("SECURE EMPLOYEE TERMINAL // 6520-A44", DIM),
+    ("USER: CORPOSLAVE  |  SESSION ACTIVE", SOFT),
+    ("YOUR COMPLIANCE IS APPRECIATED.", RED),
+]
+
+def type_scramble(message, color):
+    message = message[:WIDTH]
+
+    if os.environ.get("ARASAKA_NO_ANIM") == "1":
+        print(color + message + RESET)
+        return
+
+    start = time.monotonic()
+    arrivals = []
+    t = start
+
+    # Schedule keystrokes with human-like variation.
+    for ch in message:
+        arrivals.append(t)
+
+        delay = CHAR_INTERVAL * random.uniform(0.76, 1.24)
+
+        if ch == " " and random.random() < 0.28:
+            delay += random.uniform(0.04, 0.12)
+
+        if ch in ":.!":
+            delay += random.uniform(0.06, 0.17)
+
+        t += delay
+
+    glyphs = [""] * len(message)
+    next_change = [0.0] * len(message)
+    last_frame = None
+
+    finish = arrivals[-1] + SCRAMBLE_SECONDS
+
+    while True:
+        now = time.monotonic()
+        output = []
+
+        for index, ch in enumerate(message):
+            age = now - arrivals[index]
+
+            # Character hasn't been typed yet.
+            if age < 0:
+                break
+
+            # Each character glitches independently.
+            if ch.isalnum() and age < SCRAMBLE_SECONDS:
+
+                if now >= next_change[index]:
+                    glyphs[index] = random.choice(SYMBOLS)
+
+                    # Uneven digital interference.
+                    next_change[index] = (
+                        now + random.uniform(0.045, 0.115)
+                    )
+
+                output.append(glyphs[index])
+
+            else:
+                output.append(ch)
+
+        frame = "".join(output)
+
+        if frame != last_frame:
+            sys.stdout.write(
+                "\r\033[2K" + color + frame + RESET
+            )
+            sys.stdout.flush()
+            last_frame = frame
+
+        if now >= finish:
+            break
+
+        time.sleep(1 / 35)
+
+    sys.stdout.write(
+        "\r\033[2K" + color + message + RESET + "\n"
+    )
+    sys.stdout.flush()
+
+try:
+    sys.stdout.write("\033[?25l")
+    print()
+
+    print(DIM + "━" * min(44, WIDTH) + RESET)
+
+    for message, color in LINES:
+        type_scramble(message, color)
+
+    print(DIM + "━" * min(44, WIDTH) + RESET)
+    print()
+
+except KeyboardInterrupt:
+    print()
+
+finally:
+    sys.stdout.write("\033[?25h" + RESET)
+    sys.stdout.flush()

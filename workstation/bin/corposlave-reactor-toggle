@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/corposlave-reactor"
+if ! command -v qs >/dev/null 2>&1; then
+  printf '%s\n' 'Quickshell (qs) is missing. Install it first.' >&2
+  exit 1
+fi
+if ! command -v hyprctl >/dev/null 2>&1; then
+  printf '%s\n' 'This toggle requires a Hyprland session.' >&2
+  exit 1
+fi
+if qs list -p "$ROOT" -j 2>/dev/null | grep -q '"pid"'; then
+  qs kill -p "$ROOT" 2>/dev/null || true
+  hyprctl dispatch 'hl.dsp.workspace.toggle_special("reactor")' >/dev/null 2>&1 || true
+else
+  nohup qs -p "$ROOT" >"${XDG_RUNTIME_DIR:-/tmp}/corposlave-reactor.log" 2>&1 </dev/null &
+  for _ in $(seq 1 25); do
+    if hyprctl clients | grep -q 'Corposlave Reactor'; then
+      break
+    fi
+    sleep 0.08
+  done
+  hyprctl dispatch 'hl.dsp.workspace.toggle_special("reactor")' >/dev/null 2>&1 || true
+fi

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Manual locking must work even in Awake mode.
+if pidof hyprlock >/dev/null; then exit 0; fi
+exec /home/corposlave/.local/opt/corposlave-hyprlock/hyprlock -c /home/corposlave/.config/hypr/hyprlock.conf

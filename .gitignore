@@ -1,4 +1,4 @@
-# Runtime artifacts and sensitive data
+# Workstation code only. Never commit private live state, unreviewed captures or protected audio.
 .env
 .env.*
 !.env.example
@@ -20,20 +20,19 @@
 __pycache__/
 *.pyc
 .cache/
-.config/
 .ssh/
 .gnupg/
 .local/share/
 node_modules/
 dist/
 build/
-# Local captures must be manually reviewed before moving into tracked paths
 corposlave-config-review-*/
 corposlave-inventory-*.txt
 *.tar
 *.tar.gz
-# Avoid accidentally staging proprietary game-audio / splash source files
 assets/game-audio/
 assets/keyboard-sounds/
 assets/proprietary/
 *.m4a
+*.mp3
+*.wav

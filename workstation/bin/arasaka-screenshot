@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# ARASAKA screenshot: capture -> clipboard -> two-button Quickshell decision.
+set -uo pipefail
+region=$(slurp) || exit 0
+runtime="${XDG_RUNTIME_DIR:-/tmp}"
+image=$(mktemp "$runtime/arasaka-shot.XXXXXXXX.png") || exit 1
+reply=$(mktemp "$runtime/arasaka-choice.XXXXXXXX") || { rm -f "$image"; exit 1; }
+menu_pid=''
+cleanup() {
+    if [[ -n "$menu_pid" ]]; then
+        kill "$menu_pid" 2>/dev/null || true
+        wait "$menu_pid" 2>/dev/null || true
+    fi
+    rm -f -- "$image" "$reply"
+}
+trap cleanup EXIT
+
+grim -t png -g "$region" "$image" || exit 1
+wl-copy --type image/png < "$image" || exit 1
+
+# A separate Quickshell instance lets us customize two real buttons.
+ARASAKA_CAPTURE_REPLY="$reply" qs -p "$HOME/.config/quickshell/arasaka-screenshot-menu" >/dev/null 2>"$runtime/arasaka-shot-menu.log" &
+menu_pid=$!
+answer=''
+# Re-check every 100 ms. If QML fails to launch, fall back to Fuzzel.
+for ((i=0; i<600; i++)); do
+    if [[ -s "$reply" ]]; then
+        answer=$(<"$reply")
+        break
+    fi
+    if ! kill -0 "$menu_pid" 2>/dev/null; then
+        break
+    fi
+    sleep 0.1
+done
+if [[ -z "$answer" ]] && ! kill -0 "$menu_pid" 2>/dev/null; then
+    selected=$(printf 'Save image\nDiscard file (clipboard kept)\n' | fuzzel --dmenu --prompt='ARASAKA // CAPTURE > ' --lines=2 --width=38) || selected=''
+    [[ "$selected" == 'Save image' ]] && answer='save'
+fi
+
+if [[ "$answer" == 'save' ]]; then
+    dest="$HOME/Pictures/Screenshots"
+    mkdir -p "$dest" || exit 1
+    name="$dest/$(date +%Y-%m-%d_%H-%M-%S-%N).png"
+    if cp -- "$image" "$name"; then
+        command -v notify-send >/dev/null && notify-send 'ARASAKA' 'Screenshot saved; clipboard preserved.' || true
+    else
+        echo "Could not save screenshot to $dest" >&2
+        exit 1
+    fi
+else
+    command -v notify-send >/dev/null && notify-send 'ARASAKA' 'Screenshot copied to clipboard.' || true
+fi
