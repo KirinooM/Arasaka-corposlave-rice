@@ -1,3 +1,13 @@
+# Change log
+
+## 2026-11-05 — Final screenshot gallery and repository presentation
+
+- Added eight owner-supplied screenshots as optimized, full-dimension WebP documentation assets.
+- Built an annotated visual gallery linking each screenshot to the corresponding Quickshell QML, Hyprland Lua, Wayle settings, Kitty configuration, and shell scripts.
+- Added a visual preview to the repository home-page README, preserving the AI-assisted authorship, unofficial fan-project disclaimers, privacy notes, and as-is maintenance policy.
+- Redacted the Wi-Fi network and Bluetooth device labels visible in the dashboard screenshot; no live system files were changed.
+- Retained the existing no-scheduled-updates maintenance policy and honest cold-restore limitations.
+
 ## 2026-11-05 — Keyboard FX source and visual restoration
 
 - Recovered and syntax-checked the actual `receiver.py` and `sender.c` from the owner’s machine, plus the historical installation/migration scripts and the final toggle wrapper.
@@ -5,8 +15,6 @@
 - Restored the custom 12-frame glitch sequence, five dock icons as PNG/SVG, and three original paths referencing the same Arasaka-inspired logo; documented third-party rights and private fan-work limitations.
 - Kept extracted game/Opera GX audio out of the repository. Preserved warnings about compositor category timing even when the sound receiver is OFF.
 - Recorded remaining cold-restore gaps: `glitch.wav`, wallpapers, shell startup hook, SDDM, and final Zen/Vesktop assets.
-
-# Change log
 
 ## 2026-11-05 — Recovered accepted component packages and missing-file collector
 

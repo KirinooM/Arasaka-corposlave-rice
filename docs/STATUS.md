@@ -34,3 +34,7 @@ This is a **private, noncommercial fan-inspired documentation archive**. Some vi
 ## Release and maintenance
 
 No release cadence or guarantee of external compatibility. Only record necessary repairs and updates to the archival accuracy. Known superseded prototypes are excluded.
+
+## Screenshot documentation
+
+Eight owner-provided screenshots of the accepted workstation were added as optimized full-dimension WebP images under [`docs/screenshots/`](screenshots/). The [annotated gallery](GALLERY.md) links each screenshot to the archived source files implementing the depicted UI, script, or shell behavior. The dashboard's displayed Wi-Fi and Bluetooth identifiers were redacted in the documentation image. Screenshots are **documentation**, not a clean-install test or separate media redistribution license.

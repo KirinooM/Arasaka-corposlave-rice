@@ -11,6 +11,26 @@
 
 **Unofficial fan work:** This is an unofficial fan work and is not approved or endorsed by **CD PROJEKT RED**. *Cyberpunk 2077*, Arasaka, their trademarks, designs, sounds, and other assets remain with their respective owners. No extracted game audio is distributed. Original fan-made visuals are preserved in the **private** archive, subject to the third-party rights cautions in the asset manifest.
 
+## Visual preview
+
+A documented snapshot of the running **Corposlave** work profile on Arch Linux. Screenshots are examples of the owner's installed configuration, not a promise of an identical appearance on other systems.
+
+![Corposlave desktop with custom top bar and red-on-black wallpaper](docs/screenshots/desktop-overview.webp)
+
+*Desktop overview — Quickshell's custom top islands over the Arasaka-inspired wallpaper.*
+
+| Control dashboard | Reactor Core v1.3 |
+| :---: | :---: |
+| [![Arasaka control dashboard with utilities, media and session controls](docs/screenshots/control-dashboard.webp)](docs/GALLERY.md) | [![Arasaka audio reactor with radial spectrum and mirrored waveform](docs/screenshots/reactor-core.webp)](docs/GALLERY.md) |
+| **Dashboard** — device control, media, audio, and session actions. | **Reactor** — on-demand Quickshell/CAVA visualizer. |
+| **Dock and application index** | **Kitty terminal** |
+| [![Custom application dock and browsable application index](docs/screenshots/dock-app-index.webp)](docs/GALLERY.md) | [![Arasaka-themed Kitty terminal and startup greeting](docs/screenshots/kitty-terminal.webp)](docs/GALLERY.md) |
+| **Dock** — launch shortcuts and application browser. | **Terminal** — custom chrome, layout and greeting. |
+
+**[Explore all eight annotated screenshots and their source files →](docs/GALLERY.md)**
+
+> For privacy, the displayed Wi-Fi network and Bluetooth device names were redacted from the dashboard screenshot. Other screenshots preserve their original appearance. Images are documentation of an unofficial fan-inspired workstation, not separate assets licensed for reuse.
+
 ## The workstation
 
 | Area | Working configuration | Source in this repository |
@@ -36,6 +56,8 @@
 ├── README.md
 ├── CHANGELOG.md
 ├── docs/
+│   ├── GALLERY.md                 # Eight annotated screenshots and code references
+│   ├── screenshots/              # Optimized documentation images
 │   ├── ARCHITECTURE.md
 │   ├── COMPONENT_CATALOG.md
 │   ├── FILE_MAP.md
@@ -72,6 +94,7 @@ Files under `workstation/config/` map to `~/.config/`. Files under `workstation/
 
 Start with the **[Installation and recovery guide](docs/INSTALLATION.md)** and **[file/path map](docs/FILE_MAP.md)**. The restored configuration may not work until local assets, package dependencies, system services and account-specific paths are supplied.
 
+- [Annotated screenshot gallery and implementation links](docs/GALLERY.md)
 - [System details and tested baseline](docs/HOST.md)
 - [Component inventory and outstanding work](docs/COMPONENT_CATALOG.md)
 - [Architecture, launch flow and keyboard shortcuts](docs/ARCHITECTURE.md)
@@ -94,8 +117,3 @@ This is a personal, **best-effort historical archive**. No compatibility guarant
 ## Archival gaps remaining
 
 The keyboard FX receiver/sender source and the custom dashboard/dock/splash visual assets have now been archived at their verified paths. The original **game audio remains excluded**. Remaining gaps include the dashboard `glitch.wav`, wallpaper files located outside the captured directory, Kitty shell autostart hook, system-level SDDM/login configuration, and independently verified final Zen/Vesktop CSS. Do not use historical installers as if they were tested generic deployment tools. See [capture instructions](docs/CAPTURE.md) and the [current status](docs/STATUS.md).
-
-
-### Recovered artwork and source (November 5 follow-up)
-
-The `workstation/config/` tree now contains the original **custom icon PNG/SVG assets, twelve glitch-animation frames, and three references to the same branded fan-rendered logo**. The keyboard FX receiver and optional event sender C source are under [`components/keyboard-fx-v0.3/`](components/keyboard-fx-v0.3/). Source and image checks passed; live deployment on a separate machine has **not** been retested. These user-supplied assets are preserved for a **private, noncommercial fan archive**, not licensed to be republished as official game/product artwork.
