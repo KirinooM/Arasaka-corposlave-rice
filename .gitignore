@@ -1,0 +1,33 @@
+# Runtime state and sensitive / machine-specific material
+.env
+.env.*
+!.env.example
+*.log
+*.bak
+*.backup
+*.old
+*.swp
+*.tmp
+*.orig
+*.rej
+*.key
+*.pem
+*.p12
+*.pfx
+*credentials*
+*secrets*
+*token*
+__pycache__/
+*.pyc
+.cache/
+.config/
+.ssh/
+.gnupg/
+.local/share/
+node_modules/
+dist/
+build/
+# Manual captures must be reviewed before moving to tracked snapshot/
+corposlave-config-review-*/
+*.tar
+*.tar.gz
