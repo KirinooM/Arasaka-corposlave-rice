@@ -1,37 +1,48 @@
-# Capture the final on-device configuration
+# Capturing the authoritative final workstation
 
-The verified source packages cannot, by themselves, reproduce the whole desktop. The authoritative final versions of the remaining configurations live on the laptop.
+This project is documented from the **running `corposlave` account**, not reconstructed from a collection of old patches. Repository source must be drawn from that account after confirming its current behavior.
 
-## Local-only staging
+## Step 1 — Discover candidate files
 
-From the `corposlave` account, after cloning this repository:
+After cloning the private repository, run:
+
+```bash
+bash scripts/inventory-workstation.sh
+```
+
+The script creates a local file-path inventory under `~/Downloads`. It **does not read, upload, commit, or copy file contents**. Review the list for Wayle/Quickshell, dashboard, CSS, dock, Kitty startup/splash, keyboard FX, Zen/Vesktop/Spicetify, Hyprland/hypridle and other helper scripts. Some configurations may live in system paths that require explicitly authorized read-only export.
+
+## Step 2 — Safely stage a small allowlist
 
 ```bash
 bash scripts/capture-workstation.sh
 ```
 
-The script copies a **small allowlist of known configuration files** to a timestamped directory under `~/Downloads` and saves a basic system-version manifest. It does **not** upload or commit anything. It intentionally skips browser profiles, tokens, passwords, log files, cache directories, SSH, cookies, and miscellaneous backup files.
+This copies only specifically allowlisted, regular, non-symlink configuration files into a **local** timestamped review folder under `~/Downloads`; it does not change live config. Unknown paths are **not** bulk copied. Read the `REVIEW_FIRST.txt` file.
 
-The script will print the exact output directory.
+## Step 3 — Review privately
 
-## Mandatory manual review
+Before copying anything into Git, inspect every candidate for passwords, browser tokens, API keys, private paths, confidential work systems, saved sessions, shell history, usernames and private media.
 
-Inspect every staged file **before** adding it to Git. At minimum, check for:
-
-- Credentials, API keys, tokens, passwords, account identifiers, work-system URLs, serial numbers or anything proprietary to the employer.
-- Local mount points, private paths, personally identifying information, private wallpapers or artwork not licensed for sharing.
-- Unexpected symlinks, executable files, scripts that download/execute external code, and machine-specific assumptions.
-
-One possible read-only scan:
+A simple search that may find a few problems (but is not comprehensive):
 
 ```bash
 rg -n -i '(password|passwd|secret|token|api.?key|authorization|bearer|client.?secret|private.?key)' ~/Downloads/corposlave-config-review-*
 ```
 
-This is only a **heuristic**, not a comprehensive secrets scan. If something looks sensitive, do not commit it. Removing a secret from a later commit does **not** erase it from Git history.
+- **Never** archive Chrome/Zen profiles, cookie stores, extension data, SSH/GPG keys, Wi-Fi credentials, VPN secrets or employer/customer content.
+- **Never** commit extracted Cyberpunk 2077 typing samples or other unlicensed game media. Document filename mappings instead.
+- Inspect installer scripts for remote downloads, permissions or hardware assumptions.
+- Screenshots are optional; redact any visible account, customer, system, or personal details.
 
-## Completing this repository
+## Step 4 — Import approved files
 
-After review, transfer the approved files to a folder such as `snapshot/2026-11/` in the private repository and document their exact source paths in the README. Only then can this be described as a complete final snapshot. External wallpaper/brand/theme assets should be evaluated for redistribution rights separately.
+Move *reviewed* files into structured source locations in the clone: `components/` for functional modules, `themes/` for style files, and `assets/` only for redistributable originals. Each new directory should have a README with origin path, dependencies, launch commands, testing and rollback notes.
 
-No automatic import is attempted in this project because preserving an existing, stable desktop and lockscreen matters more than an unreviewed one-click installer.
+Do not push an unreviewed dump. A private repository still shares its content with GitHub and any collaborators.
+
+## Step 5 — Audit reproducibility
+
+Record the exact Arch, Hyprland, Hyprlock, Quickshell, Wayle and CAVA versions and selected installed package references. Test on the original machine only when safe, and distinguish successful user checks from untested fresh-install instructions.
+
+No automated full-system deployment is promised.

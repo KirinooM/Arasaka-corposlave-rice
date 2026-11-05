@@ -1,47 +1,64 @@
 # Architecture and behavior
 
-## Isolation
+## Separation of concerns
 
-The `corposlave` user is a separate Arch Linux work profile, with a distinct black-and-crimson visual identity from the personal desktop. Configuration changes target the work user's home directory unless they explicitly relate to the system display manager.
+The `corposlave` account is a separate Arch Linux work profile. The environment is intentionally black/crimson with restrained white, independent of the personal desktop's configuration.
 
-## Startup path
-
-1. The system login manager starts the user's Hyprland session.
-2. User-specific Hyprland configuration defines startup programs, Wayle/Quickshell components, rules and shortcuts.
-3. `Super+Alt+V` starts or toggles the standalone Reactor Core on its named special workspace.
-4. `Super+L` calls the `arasaka-lock` wrapper; hypridle calls the same wrapper for idle locking.
-5. The wrapper starts the separately built Hyprlock with the existing work-profile `hyprlock.conf`.
-
-These paths were established from the owner's terminal output and accepted tests. A full startup audit still requires the final live `hyprland.lua`.
-
-## Reactor pipeline
+## Session overview
 
 ```text
-PipeWire output → CAVA frequency bins (60 updates/s)
-                        ↓
-               Quickshell / Qt Quick
-                ↙                  ↘
-        Reactive ring          Mirrored wave
-                        ↓
-      On-demand Hyprland special workspace
+System display manager → Work account login → Hyprland (Lua config)
+                                                 │
+                          ┌──────────────────────┼───────────────────┐
+                          │                      │                   │
+                   Wayle/Quickshell         Kitty + startup      Wallpaper/OSD
+                   top bar/dashboard        greeting/scramble     + dock
+                          │
+              ┌───────────┼───────────────┐
+              │           │               │
+        Keyboard FX     Power controls  Audio display
+        right toggle    and widgets     in dashboard
+
+On demand: Super+Alt+V → Quickshell Reactor (special workspace)
+Locking:   Super+L / hypridle → arasaka-lock → custom Hyprlock
 ```
 
-The current design intentionally uses efficient retained Qt Quick rendering instead of the large, repeatedly repainted Canvas used in the discarded v1.2. The translucent dark backdrop does not fade the crimson graphics.
+The exact startup graph is **provisional** until the live `hyprland.lua`, Wayle/QML modules and launch scripts are exported and reviewed.
 
-## Authentication and animation
+## Music Reactor v1.3
 
 ```text
-User keystrokes → Hyprlock input/PAM logic (unchanged)
-                       ↓
-               Password display length
-                       ↓
-            700 ms fake glyph scrambling
-                       ↓
-                  Masked dots
+PipeWire output → CAVA frequency bins (configured 60 updates/s)
+                                  ↓
+                        Quickshell / Qt Quick
+                         ↙                ↘
+                 Reactive ring        Mirrored wave
+                                  ↓
+                     Named special workspace
 ```
 
-The custom rendering code uses **decoy characters** based on the display length. It must not read, log, or draw the actual password. This is a cosmetic change and **not a security audit** of the custom build.
+The final accepted reactor uses efficient rendering rather than the repeatedly repainted large Canvas used in the discarded v1.2. The smoked-glass background remains translucent; the crimson graphics remain vivid. Audio update rate is not an independently verified display frame rate.
 
-## External dependencies
+## Keyboard FX v0.3
 
-Arch Linux, Hyprland, Hyprlock, Quickshell, CAVA, Qt Quick, PipeWire, and other installed programs are third-party software. This archive contains local customizations and patch scripts; those projects retain their own authorship and licenses.
+A right-island toggle enables/disables local typing sounds (startup OFF). The owner uses 19 alternative letter clips plus dedicated Enter, Space and Backspace audio, with visual OSD feedback.
+
+The final event capture and audio playback implementation **has not been independently inspected**. No claims are made about input-device privileges, storage, network behavior or password filtering until its source is included. See [keyboard audio and security](KEYBOARD_AUDIO.md).
+
+## Authentication and scramble
+
+```text
+User key input → Hyprlock authentication path (unchanged)
+                     ↓
+             Display password length
+                     ↓
+            700 ms fake-glyph scramble
+                     ↓
+                 Masked dots
+```
+
+The experimental rendering patch does not intentionally render the real password. This is a cosmetic change, not a third-party security audit. The system `/usr/bin/hyprlock` remains an important fallback.
+
+## Upstream ownership
+
+Arch Linux, Hyprland, Hyprlock, Quickshell, CAVA, Qt, PipeWire, Wayle and third-party themes/assets are external projects. Relevant licenses and redistributable assets must be reviewed before publication.

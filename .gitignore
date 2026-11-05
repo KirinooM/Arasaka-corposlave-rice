@@ -1,4 +1,4 @@
-# Runtime state and sensitive / machine-specific material
+# Runtime artifacts and sensitive data
 .env
 .env.*
 !.env.example
@@ -27,7 +27,13 @@ __pycache__/
 node_modules/
 dist/
 build/
-# Manual captures must be reviewed before moving to tracked snapshot/
+# Local captures must be manually reviewed before moving into tracked paths
 corposlave-config-review-*/
+corposlave-inventory-*.txt
 *.tar
 *.tar.gz
+# Avoid accidentally staging proprietary game-audio / splash source files
+assets/game-audio/
+assets/keyboard-sounds/
+assets/proprietary/
+*.m4a

@@ -1,10 +1,18 @@
-# Verified component packages
+# Functional components
 
-The project preserves only the **owner-accepted** final versions:
+Only **final versions accepted on the owner's workstation** belong here. Earlier prototypes are not part of the archive.
 
-- **Reactor Core v1.3:** Quickshell/CAVA overlay, efficient rendering, adaptive window size, mirrored waveform, on-demand Hyprland shortcut.
-- **Scramble Lock v0.3:** Source patch targeting upstream Hyprlock v0.9.7, 700 ms fake-character scramble followed by masked dots.
+| Component directory | Accepted milestone | Source status |
+| --- | --- | --- |
+| `reactor-v1.3/` | Quickshell/CAVA visualizer | Pending import from final ZIP |
+| `hyprlock-scramble-v0.3/` | 700 ms decoy scramble | Pending import from final ZIP |
+| `wayle-bar/` | v0.5 | Pending live export |
+| `dashboard/` | v0.6 | Pending live export |
+| `dock/` | v0.2 | Pending live export |
+| `keyboard-fx/` | v0.3 | Code-only export pending; sound files intentionally omitted |
+| `kitty-startup/` | Final greeting/scramble | Pending live export |
+| `splash/` | Final startup/login presentation | Pending live export and rights review |
 
-For historical reasons, the recovered sources were originally distributed as versioned ZIP packages. The complete source archive belongs here after content review. Do not include v1.2 Reactor (lag/clipping) or v0.2 dot fade (not the intended effect) in the final release.
+**Do not add placeholder code or claim a component is installed just because it is listed.** Each component should ultimately include a README with purpose, active file paths, dependencies, reproducible setup commands, testing, rollback and licensing.
 
-See [installation](../docs/INSTALLATION.md) and [status](../docs/STATUS.md) before attempting any rebuild.
+See [component catalog](../docs/COMPONENT_CATALOG.md).
